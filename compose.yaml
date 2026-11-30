@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8502:8501"
+    volumes:
+      - sqlite_data:/var/lib/global-id
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  sqlite_data:
+

@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!app.py
+!etl.py
+!case.sqlite
+
+!verify_db.py
+!verify.sql
